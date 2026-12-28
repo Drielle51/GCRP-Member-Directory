@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mie Ayam S3 — Taken Character</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100f10;color:#eee;font-family:Georgia,serif}
+header{padding:35px 20px;text-align:center;background:linear-gradient(145deg,#321719,#171314);border-bottom:1px solid #714447}
+header h1{font-size:32px;letter-spacing:4px;margin:10px}
+header p{color:#c9a6a0;font-size:12px;letter-spacing:3px}
+.container{max-width:850px;margin:auto;padding:20px}
+.intro{text-align:center;padding:20px;color:#c8aaa5}
+.search{width:100%;padding:15px;background:#201c1d;border:1px solid #594043;border-radius:10px;color:white;font-size:15px;outline:none;margin:15px 0 25px}
+.search:focus{border-color:#c18a8d}
+h2{font-size:17px;letter-spacing:2px;color:#d9a8a2;border-bottom:1px solid #654346;padding-bottom:12px;margin-top:30px}
+.card{background:#1c191a;border:1px solid #393032;border-radius:9px;padding:12px 15px;margin:8px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.card:nth-child(even){background:#211c1d}
+.name{font-size:14px;overflow-wrap:anywhere}
+.char{font-size:12px;color:#c9a5a0;margin-top:5px}
+.id{font-size:12px;color:#d9b4a0;white-space:nowrap}
+.empty{border:1px dashed #77585a;color:#a58b8c;background:#191617}
+.empty .name{color:#a58b8c}
+.hidden{display:none}
+.count{text-align:right;color:#a98c8c;font-size:11px;margin:10px 0}
+footer{text-align:center;padding:35px 15px;color:#927c7e;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<p>✿ WELCOME TO OUR LITTLE STALL ✿</p>
+<h1>MIE AYAM S3</h1>
+<p>TAKEN CHARACTER DIRECTORY</p>
+</header>
+
+<div class="container">
+<div class="intro">
+✿ 𝓣𝓪𝓴𝓮𝓷 𝓒𝓱𝓪𝓻𝓪𝓬𝓽𝓮𝓻 ✿
+<p>Find your favorite character and member here.</p>
+</div>
+
+<input class="search" id="search" placeholder="⌕ Cari nama member / character / ID..." oninput="filterList()">
+<div class="count" id="count"></div>
+
+<h2>𐙚 PENJUAL MIE AYAM</h2>
+<div id="seller"></div>
+
+<h2>𐙚 PEMBELI MIE AYAM</h2>
+<div id="buyer"></div>
+
+<footer>
+✿ MIE AYAM S3 ✿<br><br>
+Made with love for all members.
+</footer>
+</div>
+
+<script>
+const sellers = [
+["Karya","Capitano","0761"],
+["Matthijs","Blade","1253"],
+["Southern","Tenma Saki","1294"],
+["Raya","Frieren","8116"],
+["Aaron","Lucifer","6362"],
+["Ryy","Kaiser","4660"]
+];
+
+const buyers = [
+["Caee","Jungin-ha","351"],
+["Morpheus","Nagumo","3305"],
+["Hiroko","Furina","5416"],
+["Caelan","Beelzebub","6577"],
+["Ghabriela","Riyo Reaper","0650"],
+["Claire","Ruby Hoshino","9562"],
+["Alouiys","Paul Verlaine","410"],
+["Sausan","Otsutsuki Hamura","2548"],
+["Mihya","Rin Itoshi","7243"],
+["Miyu","Odette","8695"],
+["Rey","Mizi","8078"],
+["Namisaki","Zheng Shuyi","5667"],
+["Kurokwa","Hyuna","3862"],
+["Moriarty","Clark Kent","4328"],
+["Tishërrae","Stelle","8202"],
+["Kuro","Denji","6499"],
+["Amary","Hu Tao","2645"],
+["Kazu","Leviathan","2568"],
+["Theryselle","Stella Quinwitch","505"],
+["Nalendra","Varka","1554"],
+["Jayphra","Yuder Aile","528"],
+["Amara","Ada Wong","9024"],
+["1uziko","Thirteen","8486"],
+["Kael","Skylar","5790"],
+["Archeron","Asmodeus","2949"],
+["Eirin","Citlali","0441"],
+["Peruere","Arlecchino","3154"],
+["Otato","Varesa","0907"],
+["Nadine","Satoko Kirigaya","9744"],
+["Angelyn","Cinderella","7620"],
+["Sander","Zhenya","0075"],
+["Zale","Yujin Hart","6356"],
+["Keynia","Rei Ayanami","33835"],
+["Elward","Joggun","8980"],
+["Any","Mochizuki Honami","8422"],
+["Nyx","Annie Leonhardt","751"],
+["Moss","Diablo","7073"],
+["Yena","Linnea","6680"],
+["Kasumi","Haruno Sakura","0796"],
+["Mikhail","Belphegor","7046"],
+["Valerie","Qiao Ling","0863"],
+["Rafly","Li Cheng'an","7017"],
+["Noah","Hirotaka Akane","2813"],
+["Dèsire","Genesis Rhapsodos","7438"],
+["Noelle","Layla Llewellyn","4908"],
+["Ade","Ren Amamiya","5695"],
+["Zevan","Toui","4670"],
+["Matthew","Andrew","2709"],
+["Haven","Kim Dokja","8671"],
+["Clarence","Robin","4296"],
+["Shany","Sienna","4361"],
+["Bintang","Pantalone","58572"],
+["Asta","Satan","2892"],
+["Kevin","Senku","6608"],
+["Luthfië","Teru Minamoto","0429"],
+["Rhazielle","Jeong Taeui","2361"],
+["Varēnďra","Ilay","5606"],
+["Cecep","Choi Yikyung","4269"],
+["J'evan","Luke Davis","3534"],
+["Vista","Claret","6178"],
+["Star","Amo","0718"],
+["Luthfi","Nightwing","62122"],
+["Oaclyn","Mitsuki Koga","6265"],
+["Sherika","Denia","6813"],
+["Liam","Dazai","9680"],
+["Erjano","Ivan","2945"],
+["Kierkegaard","Fyodor","1566"],
+["Kazeon","Naruto","0502"],
+["Bhaskara","Bakugo","925"],
+["Loushie","Cyrene","7948"],
+["Egmont","Baizhu","8356"],
+["Asta","Yae Miko","351"],
+["Jens","Idia Shroud","4755"],
+["Assavella","Mavuika","3810"],
+["Shella","Bae Ahjin","4963"],
+["Keyya","Arima Kana","7425"],
+["Camélia","Jasmine","8077"],
+["Arlān","Woo Seungmin","4392"],
+["Kai","Kim Jaeyoung","9710"],
+["Keyya","Arima Kana","7425"],
+["Albert","Hachiware","0881"],
+["Kerlyn","Iroha","3407"],
+["Yuan","Shinobu Kocho","5697"],
+["Hartley","Jung Eunsung","6614"],
+["Novers","Bruce Wayne","4794"],
+["Doulvya","Orihime","1336"],
+["Catellie","Chou Kaguya Hime","0220"],
+["Alan","Bae Jimin","5888"],
+["Melle","Maybell Gardenia","459"],
+["Këvian","Todoroki","054"],
+["Zialyn","Alma","7764"],
+["Kreza","Kwon Taeyoung","5358"],
+["Vira","Gae-eul","5244"],
+["Parker","Andrew","3115"],
+["Candrakala","G tulu","6509"],
+["Ayunika","Danica","6791"],
+["Tilvie","Till","1058"],
+["Viera","Aisha","6161"],
+["Phinee","Ophelia","0085"],
+["Cello","Yuki Itose","18474"],
+["Tamara","Vodyanitsa","7948"],
+["Laut","Giyuu","5485"],
+["Yoel","Jin Cheongwoo","3388"],
+["Lucybee","Marin Kitagawa","8902"],
+["Rui","Rudo Surebrec","6205"],
+["Luois","Hugin","5087"],
+["Halmahera","Adam William","4851"],
+["Chiéera","Sua","6355"],
+["Klaura","Yarenica Lebovny","6056"],
+["Nichi","Momo Hinamori","9521"],
+["Rosen","Shiyan","0746"],
+["Meliarchase","Gojo Satoru","6002"],
+["Vellynza","Mizi","4826"],
+["Kazuchi","Itoshi Sae","6441"],
+["Fluvina","Ai Hoshino","1585"],
+["Raina","Emu","1455"],
+["Lovè","Kaoruko Waguri","6710"],
+["Shaka","Kaedehara Kazuha","1435"],
+["Anza","Wei Wuxian","9371"],
+["Eleazer","Phainon","0115"],
+["Oyen","Lim Cheong Ah","6099"],
+["Kenandra","Geto Suguru","2336"],
+["Neca","Momodera Mikado","61098"],
+["Vaelis","Kim Soleum","6354"],
+["Morégan","Himmel","6350"],
+["Calypiëe","Yume Mizuki","0955"],
+["Laura","Anna Wuwa","6148"],
+["Selia","Nene Kusanagi","1573"],
+["Rindu","Satoko Kirigaya","7008"],
+["Gallen","Sakura Haruka","5524"],
+["Arjuan","Manjiro","0354"],
+["Jayden","Jason Todd","1806"],
+["Svyrinne","Shoko Ieiri","6050"],
+["Julian","Quanxi","1473"],
+["Kai","Lee-rim","954"],
+["Hendric","Neuvillette","6512"],
+["Xenia","Navia","8913"],
+["Jericho","Jinwoo","0736"],
+["Shiro","Chuuya","0856"],
+["Abyss","Arthur Rimbaud","4699"],
+["Elric","Wanderer","9431"],
+["Reiko","Rion","2933"],
+["Volian","Jotaro","8911"],
+["Mahendrass","Usagi","067"],
+["Azelvin","Calogado Yamai","2038"],
+["Dharmiraya","Osaragi","9842"],
+["Juvian","Tenma Tsukasa","7967"],
+["Vaelith","Makoto Naegi","8565"],
+["Arlen","Gorou","1711"],
+["Ragakasih","Rafayel","331"],
+["Nanase","Noi Komazawa","954"],
+["Celin","Lucia Caminos","7835"],
+["Narvhal","Kurode","6323"],
+["Cherry","Rosa Qiangwei","2359"],
+["Rin","Hyuna","3862"],
+["Nesha","Zanka Nijiku","660"],
+["Eliiara","Castorice","6876"],
+["Nao","Lee Dakyung","4879"],
+["Riviren","Changdeok Bae","6279"],
+["Azelvin","Calogado Yamai","2038"],
+["Amamiya Reii","Asagari","8302"],
+["Ascel","Cha Eugene","3776"],
+["Jumoorie","Yuzuki Urasa","9032"],
+["Kairav Samudra","Moon Shigun","4851"],
+["Kurosawa","Shinpei Geto","468"],
+["Cassiel Reii","Izana Kurokawa","8320"],
+["Rainu","K angel","4343"],
+["Yeonjin","Lee Yeong Jin","3698"],
+["Ganja","Ayanokoji Kiyotaka","1280"],
+["Realyn","Lucy Heartfilia","3432"],
+["Khaidar","Go-Yohan","6413"],
+["Mirabelousa","Rider Medusa","3983"],
+["Ryzkhard","Otoya Eita","6099"],
+["Nickname","Char","4rr"],
+["Nickname","Char","4rr"],
+["Nickname","Char","4rr"],
+["Nickname","Char","4rr"],
+["Nickname","Char","4rr"],
+["Nickname","Char","4rr"],
+["Nickname","Char","4rr"],
+["Nickname","Char","4rr"],
+["Nickname","Char","4rr"],
+["Nickname","Char","4rr"],
+["Nickname","Char","4rr"],
+["Nickname","Char","4rr"],
+["Nickname","Char","4rr"]
+];
+
+function render(data, target) {
+ const el=document.getElementById(target);
+ el.innerHTML=data.map(([name,char,id])=>{
+ const empty=name==="Nickname";
+ return `<div class="card ${empty?'empty':''}" data-search="${(name+' '+char+' '+id).toLowerCase()}">
+ <div><div class="name">${empty?'Nickname':name}</div>
+ <div class="char">ft. ${char}</div></div>
+ <div class="id">﹝${id}﹞</div></div>`;
+ }).join('');
+}
+render(sellers,'seller');
+render(buyers,'buyer');
+
+function filterList(){
+ const q=document.getElementById('search').value.toLowerCase();
+ let total=0;
+ document.querySelectorAll('.card').forEach(card=>{
+ const show=card.dataset.search.includes(q);
+ card.classList.toggle('hidden',!show);
+ if(show)total++;
+ });
+ document.getElementById('count').textContent=
+ total+' character ditemukan';
+}
+filterList();
+</script>
+</body>
+</html>
